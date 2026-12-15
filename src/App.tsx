@@ -6,8 +6,6 @@ import JoyaNoKane from "@/components/pages/JoyaNoKane";
 // import Chat from "@/components/pages/Chat";
 import JiyuGacha from "@/components/pages/JiyuGacha";
 import FreeHaiku from "@/components/pages/FreeHaiku";
-import LeapToFreedom from "@/components/pages/LeapToFreedom";
-import FreeBirds from "@/components/pages/FreeBirds";
 import VoiceAction from "@/components/pages/VoiceAction";
 import SubscriptionScanner from "@/components/pages/SubscriptionScanner";
 import TripPlanner from "@/components/pages/TripPlanner";
@@ -15,6 +13,12 @@ import SlidesLink from "@/components/atoms/SlidesLink";
 import "@/App.css";
 
 import { Link, Route, Switch } from "wouter";
+import { lazy, Suspense } from "react";
+
+// 各作品専用のアセットと3D描画ライブラリは他のルートで読み込まない。
+const LeapToFreedom = lazy(() => import("@/components/pages/LeapToFreedom"));
+const FreeBirds = lazy(() => import("@/components/pages/FreeBirds"));
+const TideBreaker = lazy(() => import("@/components/pages/TideBreaker"));
 
 // --- 1. 作品データの定義 ---
 const PROJECTS = [
@@ -101,6 +105,13 @@ const PROJECTS = [
     path: "/trip-planner",
   },
   {
+    id: "tide-breaker",
+    title: "TIDE BREAKER（タイドブレイカー）",
+    description:
+      "群島の海を駆ける3D空戦シューティング。ロールで弾幕をすり抜け、波動砲で空の巨影に挑め！",
+    path: "/tide-breaker",
+  },
+  {
     id: "coming-soon",
     title: "次の作品を制作中...",
     description: "現在、新しいアイデアを形にしています。お楽しみに！",
@@ -163,7 +174,7 @@ const TopPage = () => (
 // --- 3. メインアプリ (ルーティング) ---
 export default function App() {
   return (
-    <>
+    <Suspense fallback={<div role="status">読み込み中…</div>}>
       <Switch>
         <Route path="/" component={TopPage} />
         <Route path="/joya" component={JoyaNoKane} />
@@ -171,11 +182,19 @@ export default function App() {
         {/* <Route path="/chat" component={Chat} /> */}
         <Route path="/gacha" component={JiyuGacha} />
         <Route path="/haiku" component={FreeHaiku} />
-        <Route path="/leap" component={LeapToFreedom} />
-        <Route path="/birds" component={FreeBirds} />
+        {/* フォントが取得できない場合も遅延読み込みのCSSを使えるよう、別に読み込む。 */}
+        <Route path="/leap">
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" />
+          <LeapToFreedom />
+        </Route>
+        <Route path="/birds">
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+          <FreeBirds />
+        </Route>
         <Route path="/voice-action" component={VoiceAction} />
         <Route path="/subscription-scanner" component={SubscriptionScanner} />
         <Route path="/trip-planner" component={TripPlanner} />
+        <Route path="/tide-breaker" component={TideBreaker} />
         {/*<Route path="/insider" component={Insider} />*/}
         {/* <Route path="/wasm-terminal" component={WasmTerminal} /> */}
         {/* <Route path="/tetlis" component={Tetlis} /> */}
@@ -191,6 +210,6 @@ export default function App() {
           </div>
         </Route>
       </Switch>
-    </>
+    </Suspense>
   );
 }

@@ -4,7 +4,6 @@
    プレイヤー配色（TSX の COLORS）に由来する。署名要素はヒーローの
    「反転して映る」タイトル。全セレクタを .ltf-root 配下にスコープし、
    CSS 変数も内側で定義して他ページへ漏れないようにする。 */
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
 
 .ltf-root {
   --ltf-night: #0b1020;

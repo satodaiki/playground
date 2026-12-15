@@ -3,7 +3,6 @@
    「夜明けの空」の明色ページ。鳥とテキストは墨、アクセントは瑠璃。
    署名要素：扉を開けると題字の字間がほどけて広がる（.ftb-title.is-released）。
    全セレクタを .ftb-root 配下にスコープし、CSS 変数も内側で定義する。 */
-@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 .ftb-root {
   --ftb-sky: #dfe7f2;
